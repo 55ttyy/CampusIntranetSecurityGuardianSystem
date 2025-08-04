@@ -2,6 +2,7 @@ package com.ws.system.mapper;
 
 import java.util.List;
 import com.ws.system.domain.OriginalNetworkPacket;
+import org.springframework.data.repository.query.Param;
 
 /**
  * 原始网络数据包Mapper接口
@@ -58,4 +59,7 @@ public interface OriginalNetworkPacketMapper
      * @return 结果
      */
     public int deleteOriginalNetworkPacketByIds(Long[] ids);
+
+    public List<OriginalNetworkPacket> selectOriginalNetworkPacketByMergedIds(List<Long> mergedIds);
+
 }

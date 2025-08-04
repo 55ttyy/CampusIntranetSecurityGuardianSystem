@@ -44,6 +44,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
 
+    <select id="selectOriginalNetworkPacketByMergedIds" parameterType="list" resultMap="OriginalNetworkPacketResult">
+        <include refid="selectOriginalNetworkPacketVo"/>
+        where id in
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
     <insert id="insertOriginalNetworkPacket" parameterType="OriginalNetworkPacket">
         insert into original_network_packet
         <trim prefix="(" suffix=")" suffixOverrides=",">

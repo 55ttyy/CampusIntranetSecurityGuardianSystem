@@ -2,6 +2,7 @@ package com.ws.system.service.impl;
 
 import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ws.common.annotation.DataSource;
 import com.ws.common.enums.DataSourceType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,6 +45,23 @@ public class OriginalNetworkPacketServiceImpl implements IOriginalNetworkPacketS
     @Override
     public List<OriginalNetworkPacket> selectOriginalNetworkPacketList(OriginalNetworkPacket originalNetworkPacket)
     {
+        // 根据 id 集合 查询原始日志
+        if(originalNetworkPacket != null && originalNetworkPacket.getMergedIds() !=null && !originalNetworkPacket.getMergedIds().isEmpty())
+        {
+            System.out.println("originalNetworkPacket = " + originalNetworkPacket);
+
+            // 字符串转列表
+            try{
+                ObjectMapper objectMapper = new ObjectMapper();
+                List<Long> mergedIds = objectMapper.readValue(originalNetworkPacket.getMergedIds(),List.class);
+                System.out.println("ids = " + mergedIds);
+                List<OriginalNetworkPacket> originalNetworkPackets = originalNetworkPacketMapper.selectOriginalNetworkPacketByMergedIds(mergedIds);
+                return originalNetworkPackets;
+
+            }catch(Exception e){
+                e.printStackTrace();
+            }
+        }
         return originalNetworkPacketMapper.selectOriginalNetworkPacketList(originalNetworkPacket);
     }
 

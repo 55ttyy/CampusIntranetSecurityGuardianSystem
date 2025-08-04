@@ -1,6 +1,8 @@
 package com.ws.system.domain;
 
 import java.util.Date;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -18,6 +20,7 @@ public class OriginalNetworkPacket extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 主键ID */
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long id;
 
     /** 源IP地址 */
@@ -61,7 +64,17 @@ public class OriginalNetworkPacket extends BaseEntity
     @Excel(name = "数据类型：0-告警数据, 1-流量数据")
     private Long dataType;
 
-    public void setId(Long id) 
+    private String mergedIds;
+
+    public String getMergedIds() {
+        return mergedIds;
+    }
+
+    public void setMergedIds(String mergedIds) {
+        this.mergedIds = mergedIds;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -185,6 +198,7 @@ public class OriginalNetworkPacket extends BaseEntity
             .append("equipmentNumber", getEquipmentNumber())
             .append("collectTime", getCollectTime())
             .append("dataType", getDataType())
+            .append("mergedIds", getMergedIds())
             .toString();
     }
 }

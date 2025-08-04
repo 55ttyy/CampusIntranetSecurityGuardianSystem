@@ -18,6 +18,7 @@ public class MergedNetworkPacket extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 主键ID */
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long id;
 
     /** 源IP地址 */
@@ -191,12 +192,12 @@ public class MergedNetworkPacket extends BaseEntity
         return mergedQuantity;
     }
 
-    public void setMergedIds(String mergedIds) 
+    public void setMergedIds(String mergedIds)
     {
         this.mergedIds = mergedIds;
     }
 
-    public String getMergedIds() 
+    public String getMergedIds()
     {
         return mergedIds;
     }
