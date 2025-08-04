@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.MergedNetworkPacketMapper">
+    
+    <resultMap type="MergedNetworkPacket" id="MergedNetworkPacketResult">
+        <result property="id"    column="id"    />
+        <result property="srcIp"    column="src_ip"    />
+        <result property="dstIp"    column="dst_ip"    />
+        <result property="srcPort"    column="src_port"    />
+        <result property="dstPort"    column="dst_port"    />
+        <result property="srcMac"    column="src_mac"    />
+        <result property="dstMac"    column="dst_mac"    />
+        <result property="protocol"    column="protocol"    />
+        <result property="equipmentNumber"    column="equipment_number"    />
+        <result property="mergedQuantity"    column="merged_quantity"    />
+        <result property="mergedIds"    column="merged_ids"    />
+        <result property="mergedStartTime"    column="merged_start_time"    />
+        <result property="mergedEndTime"    column="merged_end_time"    />
+        <result property="dataType"    column="data_type"    />
+        <result property="processingPersonnelName"    column="processing_personnel_name"    />
+        <result property="processingStatus"    column="processing_status"    />
+        <result property="processingMethod"    column="processing_method"    />
+        <result property="processingTime"    column="processing_time"    />
+    </resultMap>
+
+    <sql id="selectMergedNetworkPacketVo">
+        select id, src_ip, dst_ip, src_port, dst_port, src_mac, dst_mac, protocol, equipment_number, merged_quantity, merged_ids, merged_start_time, merged_end_time, data_type, processing_personnel_name, processing_status, processing_method, processing_time from merged_network_packet
+    </sql>
+
+    <select id="selectMergedNetworkPacketList" parameterType="MergedNetworkPacket" resultMap="MergedNetworkPacketResult">
+        <include refid="selectMergedNetworkPacketVo"/>
+        <where>  
+            <if test="srcIp != null  and srcIp != ''"> and src_ip = #{srcIp}</if>
+            <if test="dstIp != null  and dstIp != ''"> and dst_ip = #{dstIp}</if>
+            <if test="srcPort != null "> and src_port = #{srcPort}</if>
+            <if test="dstPort != null "> and dst_port = #{dstPort}</if>
+            <if test="srcMac != null  and srcMac != ''"> and src_mac = #{srcMac}</if>
+            <if test="dstMac != null  and dstMac != ''"> and dst_mac = #{dstMac}</if>
+            <if test="protocol != null "> and protocol = #{protocol}</if>
+            <if test="equipmentNumber != null  and equipmentNumber != ''"> and equipment_number = #{equipmentNumber}</if>
+            <if test="mergedQuantity != null "> and merged_quantity = #{mergedQuantity}</if>
+            <if test="mergedIds != null  and mergedIds != ''"> and merged_ids = #{mergedIds}</if>
+            <if test="mergedStartTime != null "> and merged_start_time = #{mergedStartTime}</if>
+            <if test="mergedEndTime != null "> and merged_end_time = #{mergedEndTime}</if>
+            <if test="dataType != null "> and data_type = #{dataType}</if>
+            <if test="processingPersonnelName != null  and processingPersonnelName != ''"> and processing_personnel_name like concat('%', #{processingPersonnelName}, '%')</if>
+            <if test="processingStatus != null "> and processing_status = #{processingStatus}</if>
+            <if test="processingMethod != null "> and processing_method = #{processingMethod}</if>
+            <if test="processingTime != null "> and processing_time = #{processingTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectMergedNetworkPacketById" parameterType="Long" resultMap="MergedNetworkPacketResult">
+        <include refid="selectMergedNetworkPacketVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMergedNetworkPacket" parameterType="MergedNetworkPacket">
+        insert into merged_network_packet
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="srcIp != null">src_ip,</if>
+            <if test="dstIp != null">dst_ip,</if>
+            <if test="srcPort != null">src_port,</if>
+            <if test="dstPort != null">dst_port,</if>
+            <if test="srcMac != null">src_mac,</if>
+            <if test="dstMac != null">dst_mac,</if>
+            <if test="protocol != null">protocol,</if>
+            <if test="equipmentNumber != null">equipment_number,</if>
+            <if test="mergedQuantity != null">merged_quantity,</if>
+            <if test="mergedIds != null">merged_ids,</if>
+            <if test="mergedStartTime != null">merged_start_time,</if>
+            <if test="mergedEndTime != null">merged_end_time,</if>
+            <if test="dataType != null">data_type,</if>
+            <if test="processingPersonnelName != null">processing_personnel_name,</if>
+            <if test="processingStatus != null">processing_status,</if>
+            <if test="processingMethod != null">processing_method,</if>
+            <if test="processingTime != null">processing_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="srcIp != null">#{srcIp},</if>
+            <if test="dstIp != null">#{dstIp},</if>
+            <if test="srcPort != null">#{srcPort},</if>
+            <if test="dstPort != null">#{dstPort},</if>
+            <if test="srcMac != null">#{srcMac},</if>
+            <if test="dstMac != null">#{dstMac},</if>
+            <if test="protocol != null">#{protocol},</if>
+            <if test="equipmentNumber != null">#{equipmentNumber},</if>
+            <if test="mergedQuantity != null">#{mergedQuantity},</if>
+            <if test="mergedIds != null">#{mergedIds},</if>
+            <if test="mergedStartTime != null">#{mergedStartTime},</if>
+            <if test="mergedEndTime != null">#{mergedEndTime},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="processingPersonnelName != null">#{processingPersonnelName},</if>
+            <if test="processingStatus != null">#{processingStatus},</if>
+            <if test="processingMethod != null">#{processingMethod},</if>
+            <if test="processingTime != null">#{processingTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMergedNetworkPacket" parameterType="MergedNetworkPacket">
+        update merged_network_packet
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="srcIp != null">src_ip = #{srcIp},</if>
+            <if test="dstIp != null">dst_ip = #{dstIp},</if>
+            <if test="srcPort != null">src_port = #{srcPort},</if>
+            <if test="dstPort != null">dst_port = #{dstPort},</if>
+            <if test="srcMac != null">src_mac = #{srcMac},</if>
+            <if test="dstMac != null">dst_mac = #{dstMac},</if>
+            <if test="protocol != null">protocol = #{protocol},</if>
+            <if test="equipmentNumber != null">equipment_number = #{equipmentNumber},</if>
+            <if test="mergedQuantity != null">merged_quantity = #{mergedQuantity},</if>
+            <if test="mergedIds != null">merged_ids = #{mergedIds},</if>
+            <if test="mergedStartTime != null">merged_start_time = #{mergedStartTime},</if>
+            <if test="mergedEndTime != null">merged_end_time = #{mergedEndTime},</if>
+            <if test="dataType != null">data_type = #{dataType},</if>
+            <if test="processingPersonnelName != null">processing_personnel_name = #{processingPersonnelName},</if>
+            <if test="processingStatus != null">processing_status = #{processingStatus},</if>
+            <if test="processingMethod != null">processing_method = #{processingMethod},</if>
+            <if test="processingTime != null">processing_time = #{processingTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMergedNetworkPacketById" parameterType="Long">
+        delete from merged_network_packet where id = #{id}
+    </delete>
+
+    <delete id="deleteMergedNetworkPacketByIds" parameterType="String">
+        delete from merged_network_packet where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
