@@ -58,4 +58,7 @@ public interface IWsSwitchService
      * @return 结果
      */
     public int deleteWsSwitchBySwitchId(String switchId);
+
+    public int syncDeviceStatus(List<WsSwitch> devices);
 }
+

@@ -35,6 +35,11 @@
             <artifactId>ws-common</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.ws</groupId>
+            <artifactId>ws-system</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

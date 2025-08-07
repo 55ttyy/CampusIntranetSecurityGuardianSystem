@@ -1,6 +1,10 @@
 package com.ws.system.service.impl;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ws.system.mapper.WsSwitchMapper;
@@ -89,5 +93,20 @@ public class WsSwitchServiceImpl implements IWsSwitchService
     public int deleteWsSwitchBySwitchId(String switchId)
     {
         return wsSwitchMapper.deleteWsSwitchBySwitchId(switchId);
+    }
+
+    @Override
+    public int syncDeviceStatus(List<WsSwitch> deviceCurrent) {
+        //上次设备状态
+        List<WsSwitch> lastDevicesList = wsSwitchMapper.selectWsSwitchList(new WsSwitch());
+
+
+        Set<String>  deviceNumCurrent = new HashSet<>();
+        if (deviceNumCurrent !=null) {
+            deviceNumCurrent = deviceCurrent.stream().map(WsSwitch::getSwitchNumber).collect(Collectors.toSet());
+        }
+
+
+        return 0;
     }
 }
