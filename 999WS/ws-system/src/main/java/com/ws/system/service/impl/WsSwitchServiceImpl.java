@@ -71,6 +71,12 @@ public class WsSwitchServiceImpl implements IWsSwitchService
         return wsSwitchMapper.updateWsSwitch(wsSwitch);
     }
 
+    @Override
+    public int updateWsSwitchByNumber(WsSwitch wsSwitch)
+    {
+        return wsSwitchMapper.updateWsSwitchByNumber(wsSwitch);
+    }
+
     /**
      * 批量删除交换机设备信息
      * 

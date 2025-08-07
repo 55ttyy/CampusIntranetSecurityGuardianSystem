@@ -100,4 +100,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{switchId}
         </foreach>
     </delete>
+
+
+    <update id="updateWsSwitchByNumber" parameterType="WsSwitch">
+        update ws_switch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="switchNumber != null">switch_number = #{switchNumber},</if>
+            <if test="switchName != null">switch_name = #{switchName},</if>
+            <if test="switchMac != null">switch_mac = #{switchMac},</if>
+            <if test="switchIp != null">switch_ip = #{switchIp},</if>
+            <if test="switchType != null">switch_type = #{switchType},</if>
+            <if test="embeddedSoftwareVersion != null">embedded_software_version = #{embeddedSoftwareVersion},</if>
+            <if test="switchVersion != null">switch_version = #{switchVersion},</if>
+            <if test="onlineStatus != null">online_status = #{onlineStatus},</if>
+            <if test="onlineTime != null">online_time = #{onlineTime},</if>
+            <if test="offlineTime != null">offline_time = #{offlineTime},</if>
+        </trim>
+        where switch_number = #{switchNumber}
+    </update>
 </mapper>

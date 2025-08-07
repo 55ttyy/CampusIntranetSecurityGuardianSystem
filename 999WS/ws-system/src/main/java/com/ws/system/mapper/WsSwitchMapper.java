@@ -58,4 +58,6 @@ public interface WsSwitchMapper
      * @return 结果
      */
     public int deleteWsSwitchBySwitchIds(String[] switchIds);
+
+    public int updateWsSwitchByNumber(WsSwitch wsSwitch);
 }

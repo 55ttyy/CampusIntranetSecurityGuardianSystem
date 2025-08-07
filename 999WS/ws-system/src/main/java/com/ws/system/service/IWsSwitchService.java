@@ -43,6 +43,8 @@ public interface IWsSwitchService
      */
     public int updateWsSwitch(WsSwitch wsSwitch);
 
+    public int updateWsSwitchByNumber(WsSwitch wsSwitch);
+
     /**
      * 批量删除交换机设备信息
      * 
