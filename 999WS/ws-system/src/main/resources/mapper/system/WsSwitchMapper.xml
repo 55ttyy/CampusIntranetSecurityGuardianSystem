@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.WsSwitchMapper">
+    
+    <resultMap type="WsSwitch" id="WsSwitchResult">
+        <result property="switchId"    column="switch_id"    />
+        <result property="switchNumber"    column="switch_number"    />
+        <result property="switchName"    column="switch_name"    />
+        <result property="switchMac"    column="switch_mac"    />
+        <result property="switchIp"    column="switch_ip"    />
+        <result property="switchType"    column="switch_type"    />
+        <result property="embeddedSoftwareVersion"    column="embedded_software_version"    />
+        <result property="switchVersion"    column="switch_version"    />
+        <result property="onlineStatus"    column="online_status"    />
+        <result property="onlineTime"    column="online_time"    />
+        <result property="offlineTime"    column="offline_time"    />
+    </resultMap>
+
+    <sql id="selectWsSwitchVo">
+        select switch_id, switch_number, switch_name, switch_mac, switch_ip, switch_type, embedded_software_version, switch_version, online_status, online_time, offline_time from ws_switch
+    </sql>
+
+    <select id="selectWsSwitchList" parameterType="WsSwitch" resultMap="WsSwitchResult">
+        <include refid="selectWsSwitchVo"/>
+        <where>  
+            <if test="switchNumber != null  and switchNumber != ''"> and switch_number = #{switchNumber}</if>
+            <if test="switchName != null  and switchName != ''"> and switch_name like concat('%', #{switchName}, '%')</if>
+            <if test="switchMac != null  and switchMac != ''"> and switch_mac = #{switchMac}</if>
+            <if test="switchIp != null  and switchIp != ''"> and switch_ip = #{switchIp}</if>
+            <if test="switchType != null  and switchType != ''"> and switch_type = #{switchType}</if>
+            <if test="embeddedSoftwareVersion != null  and embeddedSoftwareVersion != ''"> and embedded_software_version = #{embeddedSoftwareVersion}</if>
+            <if test="switchVersion != null  and switchVersion != ''"> and switch_version = #{switchVersion}</if>
+            <if test="onlineStatus != null "> and online_status = #{onlineStatus}</if>
+            <if test="params.beginOnlineTime != null and params.beginOnlineTime != '' and params.endOnlineTime != null and params.endOnlineTime != ''"> and online_time between #{params.beginOnlineTime} and #{params.endOnlineTime}</if>
+            <if test="params.beginOfflineTime != null and params.beginOfflineTime != '' and params.endOfflineTime != null and params.endOfflineTime != ''"> and offline_time between #{params.beginOfflineTime} and #{params.endOfflineTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWsSwitchBySwitchId" parameterType="String" resultMap="WsSwitchResult">
+        <include refid="selectWsSwitchVo"/>
+        where switch_id = #{switchId}
+    </select>
+
+    <insert id="insertWsSwitch" parameterType="WsSwitch">
+        insert into ws_switch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="switchId != null">switch_id,</if>
+            <if test="switchNumber != null">switch_number,</if>
+            <if test="switchName != null">switch_name,</if>
+            <if test="switchMac != null">switch_mac,</if>
+            <if test="switchIp != null">switch_ip,</if>
+            <if test="switchType != null">switch_type,</if>
+            <if test="embeddedSoftwareVersion != null">embedded_software_version,</if>
+            <if test="switchVersion != null">switch_version,</if>
+            <if test="onlineStatus != null">online_status,</if>
+            <if test="onlineTime != null">online_time,</if>
+            <if test="offlineTime != null">offline_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="switchId != null">#{switchId},</if>
+            <if test="switchNumber != null">#{switchNumber},</if>
+            <if test="switchName != null">#{switchName},</if>
+            <if test="switchMac != null">#{switchMac},</if>
+            <if test="switchIp != null">#{switchIp},</if>
+            <if test="switchType != null">#{switchType},</if>
+            <if test="embeddedSoftwareVersion != null">#{embeddedSoftwareVersion},</if>
+            <if test="switchVersion != null">#{switchVersion},</if>
+            <if test="onlineStatus != null">#{onlineStatus},</if>
+            <if test="onlineTime != null">#{onlineTime},</if>
+            <if test="offlineTime != null">#{offlineTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWsSwitch" parameterType="WsSwitch">
+        update ws_switch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="switchNumber != null">switch_number = #{switchNumber},</if>
+            <if test="switchName != null">switch_name = #{switchName},</if>
+            <if test="switchMac != null">switch_mac = #{switchMac},</if>
+            <if test="switchIp != null">switch_ip = #{switchIp},</if>
+            <if test="switchType != null">switch_type = #{switchType},</if>
+            <if test="embeddedSoftwareVersion != null">embedded_software_version = #{embeddedSoftwareVersion},</if>
+            <if test="switchVersion != null">switch_version = #{switchVersion},</if>
+            <if test="onlineStatus != null">online_status = #{onlineStatus},</if>
+            <if test="onlineTime != null">online_time = #{onlineTime},</if>
+            <if test="offlineTime != null">offline_time = #{offlineTime},</if>
+        </trim>
+        where switch_id = #{switchId}
+    </update>
+
+    <delete id="deleteWsSwitchBySwitchId" parameterType="String">
+        delete from ws_switch where switch_id = #{switchId}
+    </delete>
+
+    <delete id="deleteWsSwitchBySwitchIds" parameterType="String">
+        delete from ws_switch where switch_id in 
+        <foreach item="switchId" collection="array" open="(" separator="," close=")">
+            #{switchId}
+        </foreach>
+    </delete>
+</mapper>

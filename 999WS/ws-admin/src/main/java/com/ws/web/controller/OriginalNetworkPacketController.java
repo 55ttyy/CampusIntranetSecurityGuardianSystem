@@ -42,7 +42,6 @@ public class OriginalNetworkPacketController extends BaseController
     public TableDataInfo list(OriginalNetworkPacket originalNetworkPacket)
     {
         startPage();
-        System.out.println("originalNetworkPacket = " + originalNetworkPacket);
         List<OriginalNetworkPacket> list = originalNetworkPacketService.selectOriginalNetworkPacketList(originalNetworkPacket);
         return getDataTable(list);
     }

@@ -1,0 +1,93 @@
+package com.ws.system.service.impl;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.ws.system.mapper.WsSwitchMapper;
+import com.ws.system.domain.WsSwitch;
+import com.ws.system.service.IWsSwitchService;
+
+/**
+ * 交换机设备信息Service业务层处理
+ * 
+ * @author ruoyi
+ * @date 2025-08-05
+ */
+@Service
+public class WsSwitchServiceImpl implements IWsSwitchService 
+{
+    @Autowired
+    private WsSwitchMapper wsSwitchMapper;
+
+    /**
+     * 查询交换机设备信息
+     * 
+     * @param switchId 交换机设备信息主键
+     * @return 交换机设备信息
+     */
+    @Override
+    public WsSwitch selectWsSwitchBySwitchId(String switchId)
+    {
+        return wsSwitchMapper.selectWsSwitchBySwitchId(switchId);
+    }
+
+    /**
+     * 查询交换机设备信息列表
+     * 
+     * @param wsSwitch 交换机设备信息
+     * @return 交换机设备信息
+     */
+    @Override
+    public List<WsSwitch> selectWsSwitchList(WsSwitch wsSwitch)
+    {
+        return wsSwitchMapper.selectWsSwitchList(wsSwitch);
+    }
+
+    /**
+     * 新增交换机设备信息
+     * 
+     * @param wsSwitch 交换机设备信息
+     * @return 结果
+     */
+    @Override
+    public int insertWsSwitch(WsSwitch wsSwitch)
+    {
+        return wsSwitchMapper.insertWsSwitch(wsSwitch);
+    }
+
+    /**
+     * 修改交换机设备信息
+     * 
+     * @param wsSwitch 交换机设备信息
+     * @return 结果
+     */
+    @Override
+    public int updateWsSwitch(WsSwitch wsSwitch)
+    {
+        return wsSwitchMapper.updateWsSwitch(wsSwitch);
+    }
+
+    /**
+     * 批量删除交换机设备信息
+     * 
+     * @param switchIds 需要删除的交换机设备信息主键
+     * @return 结果
+     */
+    @Override
+    public int deleteWsSwitchBySwitchIds(String[] switchIds)
+    {
+        return wsSwitchMapper.deleteWsSwitchBySwitchIds(switchIds);
+    }
+
+    /**
+     * 删除交换机设备信息信息
+     * 
+     * @param switchId 交换机设备信息主键
+     * @return 结果
+     */
+    @Override
+    public int deleteWsSwitchBySwitchId(String switchId)
+    {
+        return wsSwitchMapper.deleteWsSwitchBySwitchId(switchId);
+    }
+}

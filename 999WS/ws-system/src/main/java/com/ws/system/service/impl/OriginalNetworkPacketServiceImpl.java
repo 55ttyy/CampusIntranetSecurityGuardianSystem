@@ -48,7 +48,6 @@ public class OriginalNetworkPacketServiceImpl implements IOriginalNetworkPacketS
         // 根据 id 集合 查询原始日志
         if(originalNetworkPacket != null && originalNetworkPacket.getMergedIds() !=null && !originalNetworkPacket.getMergedIds().isEmpty())
         {
-            System.out.println("originalNetworkPacket = " + originalNetworkPacket);
 
             // 字符串转列表
             try{
