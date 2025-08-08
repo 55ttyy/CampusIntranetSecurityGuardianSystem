@@ -26,9 +26,16 @@ public class DeviceTask {
 
         //1.模拟https请求  获取所有在线设备信息
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<DeviceInfo> responseEntity = restTemplate.getForEntity(
-                "http://localhost:9999/switch/list", DeviceInfo.class /*以DeviceCenter类的形式*/);
-        DeviceInfo result = responseEntity.getBody();   //获取响应体
+        DeviceInfo result = new DeviceInfo();
+        try{
+            ResponseEntity<DeviceInfo> responseEntity = restTemplate.getForEntity(
+                    "http://localhost:9999/switch/list", DeviceInfo.class /*以DeviceCenter类的形式*/);
+            result = responseEntity.getBody();
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+          //获取响应体
 
         // 1. 获取在线交换机列表
         List<WsSwitch> onlineSwitchList = result.getData();
