@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.WsSwitchStrategyMapper">
+    
+    <resultMap type="WsSwitchStrategy" id="WsSwitchStrategyResult">
+        <result property="strategyId"    column="strategy_id"    />
+        <result property="switchNumber"    column="switch_number"    />
+        <result property="strategyRanking"    column="strategy_ranking"    />
+        <result property="strategy"    column="strategy"    />
+        <result property="strategyStatus"    column="strategy_status"    />
+        <result property="srcIp"    column="src_ip"    />
+        <result property="dstIp"    column="dst_ip"    />
+        <result property="srcPort"    column="src_port"    />
+        <result property="dstPort"    column="dst_port"    />
+        <result property="protocol"    column="protocol"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectWsSwitchStrategyVo">
+        select strategy_id, switch_number, strategy_ranking, strategy, strategy_status, src_ip, dst_ip, src_port, dst_port, protocol, create_by, create_time, update_by, update_time from ws_switch_strategy
+    </sql>
+
+    <select id="selectWsSwitchStrategyList" parameterType="WsSwitchStrategy" resultMap="WsSwitchStrategyResult">
+        <include refid="selectWsSwitchStrategyVo"/>
+        <where>  
+            <if test="switchNumber != null  and switchNumber != ''"> and switch_number = #{switchNumber}</if>
+            <if test="strategyRanking != null "> and strategy_ranking = #{strategyRanking}</if>
+            <if test="strategy != null "> and strategy = #{strategy}</if>
+            <if test="strategyStatus != null "> and strategy_status = #{strategyStatus}</if>
+            <if test="srcIp != null  and srcIp != ''"> and src_ip = #{srcIp}</if>
+            <if test="dstIp != null  and dstIp != ''"> and dst_ip = #{dstIp}</if>
+            <if test="srcPort != null "> and src_port = #{srcPort}</if>
+            <if test="dstPort != null "> and dst_port = #{dstPort}</if>
+            <if test="protocol != null "> and protocol = #{protocol}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by like concat('%', #{createBy}, '%')</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and update_by like concat('%', #{updateBy}, '%')</if>
+            <if test="params.beginUpdateTime != null and params.beginUpdateTime != '' and params.endUpdateTime != null and params.endUpdateTime != ''"> and update_time between #{params.beginUpdateTime} and #{params.endUpdateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWsSwitchStrategyByStrategyId" parameterType="Long" resultMap="WsSwitchStrategyResult">
+        <include refid="selectWsSwitchStrategyVo"/>
+        where strategy_id = #{strategyId}
+    </select>
+
+    <insert id="insertWsSwitchStrategy" parameterType="WsSwitchStrategy">
+        insert into ws_switch_strategy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="strategyId != null">strategy_id,</if>
+            <if test="switchNumber != null and switchNumber != ''">switch_number,</if>
+            <if test="strategyRanking != null">strategy_ranking,</if>
+            <if test="strategy != null">strategy,</if>
+            <if test="strategyStatus != null">strategy_status,</if>
+            <if test="srcIp != null">src_ip,</if>
+            <if test="dstIp != null">dst_ip,</if>
+            <if test="srcPort != null">src_port,</if>
+            <if test="dstPort != null">dst_port,</if>
+            <if test="protocol != null">protocol,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="strategyId != null">#{strategyId},</if>
+            <if test="switchNumber != null and switchNumber != ''">#{switchNumber},</if>
+            <if test="strategyRanking != null">#{strategyRanking},</if>
+            <if test="strategy != null">#{strategy},</if>
+            <if test="strategyStatus != null">#{strategyStatus},</if>
+            <if test="srcIp != null">#{srcIp},</if>
+            <if test="dstIp != null">#{dstIp},</if>
+            <if test="srcPort != null">#{srcPort},</if>
+            <if test="dstPort != null">#{dstPort},</if>
+            <if test="protocol != null">#{protocol},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWsSwitchStrategy" parameterType="WsSwitchStrategy">
+        update ws_switch_strategy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="switchNumber != null and switchNumber != ''">switch_number = #{switchNumber},</if>
+            <if test="strategyRanking != null">strategy_ranking = #{strategyRanking},</if>
+            <if test="strategy != null">strategy = #{strategy},</if>
+            <if test="strategyStatus != null">strategy_status = #{strategyStatus},</if>
+            <if test="srcIp != null">src_ip = #{srcIp},</if>
+            <if test="dstIp != null">dst_ip = #{dstIp},</if>
+            <if test="srcPort != null">src_port = #{srcPort},</if>
+            <if test="dstPort != null">dst_port = #{dstPort},</if>
+            <if test="protocol != null">protocol = #{protocol},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where strategy_id = #{strategyId}
+    </update>
+
+    <delete id="deleteWsSwitchStrategyByStrategyId" parameterType="Long">
+        delete from ws_switch_strategy where strategy_id = #{strategyId}
+    </delete>
+
+    <delete id="deleteWsSwitchStrategyByStrategyIds" parameterType="String">
+        delete from ws_switch_strategy where strategy_id in 
+        <foreach item="strategyId" collection="array" open="(" separator="," close=")">
+            #{strategyId}
+        </foreach>
+    </delete>
+</mapper>
