@@ -28,6 +28,13 @@ public interface IWsSwitchStrategyService
     public List<WsSwitchStrategy> selectWsSwitchStrategyList(WsSwitchStrategy wsSwitchStrategy);
 
     /**
+     * 根据 switchNumber 获取所有对应交换机策略
+     * @param wsSwitchStrategy
+     * @return
+     */
+    public List<WsSwitchStrategy> selectWsSwitchStrategyBySwitchNumberList(String switchNumber);
+
+    /**
      * 新增网络交换策略配置
      * 
      * @param wsSwitchStrategy 网络交换策略配置

@@ -43,6 +43,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="params.beginUpdateTime != null and params.beginUpdateTime != '' and params.endUpdateTime != null and params.endUpdateTime != ''"> and update_time between #{params.beginUpdateTime} and #{params.endUpdateTime}</if>
         </where>
     </select>
+
+    <select id="selectWsSwitchStrategyBySwitchNumberList" parameterType="String" resultMap="WsSwitchStrategyResult">
+        <include refid="selectWsSwitchStrategyVo"/>
+        <where>
+            <if test="switchNumber != null  and switchNumber != ''"> and switch_number = #{switchNumber}</if>
+        </where>
+    </select>
+
     
     <select id="selectWsSwitchStrategyByStrategyId" parameterType="Long" resultMap="WsSwitchStrategyResult">
         <include refid="selectWsSwitchStrategyVo"/>

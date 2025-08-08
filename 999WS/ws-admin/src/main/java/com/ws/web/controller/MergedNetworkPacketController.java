@@ -1,9 +1,20 @@
 package com.ws.system.controller;
 
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import javax.servlet.http.HttpServletResponse;
+
+import cn.hutool.core.lang.Snowflake;
+import com.ws.common.constant.HttpStatus;
+import com.ws.common.core.domain.model.LoginUser;
+import com.ws.common.utils.SecurityUtils;
+import com.ws.system.domain.WsSwitchStrategy;
+import com.ws.system.service.IWsSwitchStrategyService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -34,6 +45,10 @@ public class MergedNetworkPacketController extends BaseController
     @Autowired
     private IMergedNetworkPacketService mergedNetworkPacketService;
 
+    @Autowired
+    private IWsSwitchStrategyService wsSwitchStrategyService;
+
+    private Snowflake snowflake = new Snowflake(0,1);
     /**
      * 查询融合日志列表
      */
@@ -92,6 +107,30 @@ public class MergedNetworkPacketController extends BaseController
     }
 
     /**
+     * 处置融合日志
+     */
+    @PreAuthorize("@ss.hasAnyPermi('system:merged:edit')")
+    @Log(title = "融合日志", businessType = BusinessType.UPDATE)
+    @PostMapping("/processingMerged")
+    public AjaxResult processingMerged(@RequestBody MergedNetworkPacket mergedNetworkPacket)
+    {
+        // 检查：接收到的数据是否合理
+        System.out.println("mergedNetworkPacket = " + mergedNetworkPacket);
+        if(mergedNetworkPacket==null || mergedNetworkPacket.getEquipmentNumber()==null || mergedNetworkPacket.getProcessingMethod()==null || mergedNetworkPacket.getProtocol()==null)
+        {
+            return AjaxResult.error(HttpStatus.BAD_REQUEST,"请求参数错误");
+        }
+        // 获取处理 人员姓名 ，处理时间，处理状态
+        LoginUser loginUser = SecurityUtils.getLoginUser();
+        mergedNetworkPacket.setProcessingPersonnelName(loginUser.getUser().getUserName());
+        mergedNetworkPacket.setProcessingTime(new Date());
+        mergedNetworkPacket.setProcessingStatus(2L);
+
+        // 数据库 操作
+        UpdateAndInsertProcess(mergedNetworkPacket);
+        return AjaxResult.success("修改成功");
+    }
+    /**
      * 删除融合日志
      */
     @PreAuthorize("@ss.hasPermi('system:merged:remove')")
@@ -100,5 +139,58 @@ public class MergedNetworkPacketController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(mergedNetworkPacketService.deleteMergedNetworkPacketByIds(ids));
+    }
+//    @Transactional(rollbackFor = Exception.class)
+    public void UpdateAndInsertProcess(MergedNetworkPacket mergedNetworkPacket)
+    {
+        mergedNetworkPacketService.updateMergedNetworkPacket(mergedNetworkPacket);
+
+
+        // 获取对应 SwitchNumber 交换机 上所有 交换机策略 进行全量更新
+
+        List<WsSwitchStrategy> wsSwitchStrategies = wsSwitchStrategyService.selectWsSwitchStrategyBySwitchNumberList(mergedNetworkPacket.getEquipmentNumber());
+        // 判断是否应该插入或更新
+        WsSwitchStrategy Strategy = new WsSwitchStrategy();
+        Strategy.setStrategyId(snowflake.nextId());
+        Strategy.setSwitchNumber(mergedNetworkPacket.getEquipmentNumber());
+        Strategy.setStrategyRanking((long) wsSwitchStrategies.size());
+        Strategy.setStrategy(mergedNetworkPacket.getProcessingMethod());
+        Strategy.setStrategyStatus(1L);
+        Strategy.setSrcIp(mergedNetworkPacket.getSrcIp());
+        Strategy.setSrcPort(mergedNetworkPacket.getSrcPort());
+        Strategy.setDstIp(mergedNetworkPacket.getDstIp());
+        Strategy.setDstPort(mergedNetworkPacket.getDstPort());
+        Strategy.setProtocol(mergedNetworkPacket.getProtocol());
+        // 判断是否应该插入或更新 1 原策略表没有该策略 2 原策略表有该策略 但是方式不同 3 原策略表有该策略 方式相同
+        int temp = 1;
+        for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
+        {
+            if(Objects.equals(Strategy.getDstIp(), wsSwitchStrategy.getDstIp()) && Objects.equals(Strategy.getDstPort(), wsSwitchStrategy.getDstPort())
+            && Objects.equals(Strategy.getProtocol(), wsSwitchStrategy.getProtocol()) && Objects.equals(Strategy.getSrcIp(), wsSwitchStrategy.getSrcIp()) && Objects.equals(Strategy.getSrcPort(), wsSwitchStrategy.getSrcPort()))
+            {
+                if(Objects.equals(Strategy.getStrategy(), wsSwitchStrategy.getStrategy()))
+                {
+                    temp = 3;
+                }else {
+                    temp = 2;
+                    Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
+                }
+
+            }
+        }
+        switch(temp)
+        {
+            case 1:
+                wsSwitchStrategyService.insertWsSwitchStrategy(Strategy);
+                break;
+            case 2:
+                wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
+                break;
+            case 3:
+                break;
+            default:
+                break;
+        }
+
     }
 }

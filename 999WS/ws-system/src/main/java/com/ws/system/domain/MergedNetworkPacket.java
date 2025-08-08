@@ -17,7 +17,7 @@ public class MergedNetworkPacket extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
-    /** 主键ID */
+    /** 主键ID  强制将数值型Long转为字符串类型 */
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long id;
 

@@ -1,5 +1,6 @@
 package com.ws.system.service.impl;
 
+import java.util.Collections;
 import java.util.List;
 import com.ws.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +43,12 @@ public class WsSwitchStrategyServiceImpl implements IWsSwitchStrategyService
     public List<WsSwitchStrategy> selectWsSwitchStrategyList(WsSwitchStrategy wsSwitchStrategy)
     {
         return wsSwitchStrategyMapper.selectWsSwitchStrategyList(wsSwitchStrategy);
+    }
+
+    @Override
+    public List<WsSwitchStrategy> selectWsSwitchStrategyBySwitchNumberList(String switchNumber) {
+
+        return wsSwitchStrategyMapper.selectWsSwitchStrategyBySwitchNumberList(switchNumber);
     }
 
     /**
