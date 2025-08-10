@@ -1,5 +1,6 @@
 package com.ws.system.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ws.common.annotation.Excel;
@@ -16,6 +17,7 @@ public class WsSwitchStrategy extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 策略ID */
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long strategyId;
 
     /** 交换机序列号 */
@@ -33,6 +35,10 @@ public class WsSwitchStrategy extends BaseEntity
     /** 策略状态 */
     @Excel(name = "策略状态")
     private Long strategyStatus;
+
+    /** 策略详情 */
+    @Excel(name = "策略详情")
+    private String strategyRemark;
 
     /** 源IP地址 */
     @Excel(name = "源IP地址")
@@ -154,6 +160,17 @@ public class WsSwitchStrategy extends BaseEntity
         return protocol;
     }
 
+    public void setStrategyRemark(String strategyRemark)
+    {
+        this.strategyRemark = strategyRemark;
+    }
+
+    public String getStrategyRemark()
+    {
+        return strategyRemark;
+    }
+
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -162,6 +179,7 @@ public class WsSwitchStrategy extends BaseEntity
             .append("strategyRanking", getStrategyRanking())
             .append("strategy", getStrategy())
             .append("strategyStatus", getStrategyStatus())
+            .append("strategyRemark", getStrategyRemark())
             .append("srcIp", getSrcIp())
             .append("dstIp", getDstIp())
             .append("srcPort", getSrcPort())

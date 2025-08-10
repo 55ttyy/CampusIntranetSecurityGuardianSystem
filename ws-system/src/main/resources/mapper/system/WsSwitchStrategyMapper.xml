@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ws.system.mapper.WsSwitchStrategyMapper">
-    
+
     <resultMap type="WsSwitchStrategy" id="WsSwitchStrategyResult">
         <result property="strategyId"    column="strategy_id"    />
         <result property="switchNumber"    column="switch_number"    />
         <result property="strategyRanking"    column="strategy_ranking"    />
         <result property="strategy"    column="strategy"    />
         <result property="strategyStatus"    column="strategy_status"    />
+        <result property="strategyRemark"    column="strategy_remark"    />
         <result property="srcIp"    column="src_ip"    />
         <result property="dstIp"    column="dst_ip"    />
         <result property="srcPort"    column="src_port"    />
@@ -22,25 +23,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectWsSwitchStrategyVo">
-        select strategy_id, switch_number, strategy_ranking, strategy, strategy_status, src_ip, dst_ip, src_port, dst_port, protocol, create_by, create_time, update_by, update_time from ws_switch_strategy
+        select strategy_id, switch_number, strategy_ranking, strategy, strategy_status, strategy_remark, src_ip, dst_ip, src_port, dst_port, protocol, create_by, create_time, update_by, update_time from ws_switch_strategy
     </sql>
 
     <select id="selectWsSwitchStrategyList" parameterType="WsSwitchStrategy" resultMap="WsSwitchStrategyResult">
         <include refid="selectWsSwitchStrategyVo"/>
-        <where>  
+        <where>
             <if test="switchNumber != null  and switchNumber != ''"> and switch_number = #{switchNumber}</if>
             <if test="strategyRanking != null "> and strategy_ranking = #{strategyRanking}</if>
             <if test="strategy != null "> and strategy = #{strategy}</if>
             <if test="strategyStatus != null "> and strategy_status = #{strategyStatus}</if>
+            <if test="strategyRemark != null  and strategyRemark != ''"> and strategy_remark like concat('%', #{strategyRemark}, '%')</if>
             <if test="srcIp != null  and srcIp != ''"> and src_ip = #{srcIp}</if>
             <if test="dstIp != null  and dstIp != ''"> and dst_ip = #{dstIp}</if>
             <if test="srcPort != null "> and src_port = #{srcPort}</if>
             <if test="dstPort != null "> and dst_port = #{dstPort}</if>
             <if test="protocol != null "> and protocol = #{protocol}</if>
-            <if test="createBy != null  and createBy != ''"> and create_by like concat('%', #{createBy}, '%')</if>
-            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
-            <if test="updateBy != null  and updateBy != ''"> and update_by like concat('%', #{updateBy}, '%')</if>
-            <if test="params.beginUpdateTime != null and params.beginUpdateTime != '' and params.endUpdateTime != null and params.endUpdateTime != ''"> and update_time between #{params.beginUpdateTime} and #{params.endUpdateTime}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="updateBy != null  and updateBy != ''"> and update_by = #{updateBy}</if>
+            <if test="updateTime != null "> and update_time = #{updateTime}</if>
         </where>
     </select>
 
@@ -65,6 +67,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="strategyRanking != null">strategy_ranking,</if>
             <if test="strategy != null">strategy,</if>
             <if test="strategyStatus != null">strategy_status,</if>
+            <if test="strategyRemark != null">strategy_remark,</if>
             <if test="srcIp != null">src_ip,</if>
             <if test="dstIp != null">dst_ip,</if>
             <if test="srcPort != null">src_port,</if>
@@ -74,13 +77,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="createTime != null">create_time,</if>
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="strategyId != null">#{strategyId},</if>
             <if test="switchNumber != null and switchNumber != ''">#{switchNumber},</if>
             <if test="strategyRanking != null">#{strategyRanking},</if>
             <if test="strategy != null">#{strategy},</if>
             <if test="strategyStatus != null">#{strategyStatus},</if>
+            <if test="strategyRemark != null">#{strategyRemark},</if>
             <if test="srcIp != null">#{srcIp},</if>
             <if test="dstIp != null">#{dstIp},</if>
             <if test="srcPort != null">#{srcPort},</if>
@@ -90,7 +94,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="createTime != null">#{createTime},</if>
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="updateWsSwitchStrategy" parameterType="WsSwitchStrategy">
@@ -100,6 +104,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="strategyRanking != null">strategy_ranking = #{strategyRanking},</if>
             <if test="strategy != null">strategy = #{strategy},</if>
             <if test="strategyStatus != null">strategy_status = #{strategyStatus},</if>
+            <if test="strategyRemark != null">strategy_remark = #{strategyRemark},</if>
             <if test="srcIp != null">src_ip = #{srcIp},</if>
             <if test="dstIp != null">dst_ip = #{dstIp},</if>
             <if test="srcPort != null">src_port = #{srcPort},</if>
@@ -118,7 +123,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteWsSwitchStrategyByStrategyIds" parameterType="String">
-        delete from ws_switch_strategy where strategy_id in 
+        delete from ws_switch_strategy where strategy_id in
         <foreach item="strategyId" collection="array" open="(" separator="," close=")">
             #{strategyId}
         </foreach>

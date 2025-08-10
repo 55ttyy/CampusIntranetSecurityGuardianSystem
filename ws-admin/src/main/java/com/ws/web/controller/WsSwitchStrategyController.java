@@ -99,6 +99,7 @@ public class WsSwitchStrategyController extends BaseController
 	@DeleteMapping("/{strategyIds}")
     public AjaxResult remove(@PathVariable Long[] strategyIds)
     {
+        System.out.println("strategyIds = " + strategyIds);
         return toAjax(wsSwitchStrategyService.deleteWsSwitchStrategyByStrategyIds(strategyIds));
     }
 }

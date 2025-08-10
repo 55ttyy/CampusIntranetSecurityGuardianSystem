@@ -92,6 +92,10 @@ public class MergedNetworkPacket extends BaseEntity
     @Excel(name = "处理时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date processingTime;
 
+    /** 处理详情 */
+    @Excel(name = "处理详情")
+    private String processingRemark;
+
     public void setId(Long id) 
     {
         this.id = id;
@@ -272,6 +276,16 @@ public class MergedNetworkPacket extends BaseEntity
         return processingTime;
     }
 
+    public void setProcessingRemark(String processingRemark)
+    {
+        this.processingRemark = processingRemark;
+    }
+
+    public String getProcessingRemark()
+    {
+        return processingRemark;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -293,6 +307,7 @@ public class MergedNetworkPacket extends BaseEntity
             .append("processingStatus", getProcessingStatus())
             .append("processingMethod", getProcessingMethod())
             .append("processingTime", getProcessingTime())
+            .append("processingRemark", getProcessingRemark())
             .toString();
     }
 }

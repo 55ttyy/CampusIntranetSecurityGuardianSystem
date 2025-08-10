@@ -155,26 +155,25 @@ public class MergedNetworkPacketController extends BaseController
         Strategy.setSwitchNumber(mergedNetworkPacket.getEquipmentNumber());
         Strategy.setStrategyRanking((long) wsSwitchStrategies.size());
         Strategy.setStrategy(mergedNetworkPacket.getProcessingMethod());
+        Strategy.setCreateBy(mergedNetworkPacket.getProcessingPersonnelName());
+        Strategy.setCreateTime(mergedNetworkPacket.getProcessingTime());
+        Strategy.setStrategyRemark(mergedNetworkPacket.getProcessingRemark());
         Strategy.setStrategyStatus(1L);
         Strategy.setSrcIp(mergedNetworkPacket.getSrcIp());
         Strategy.setSrcPort(mergedNetworkPacket.getSrcPort());
         Strategy.setDstIp(mergedNetworkPacket.getDstIp());
         Strategy.setDstPort(mergedNetworkPacket.getDstPort());
         Strategy.setProtocol(mergedNetworkPacket.getProtocol());
-        // 判断是否应该插入或更新 1 原策略表没有该策略 2 原策略表有该策略 但是方式不同 3 原策略表有该策略 方式相同
+        // 判断是否应该插入或更新 以5元组确定一个策略 1 原策略表没有该策略 2 原策略表有该策略 但是其他属性不同
         int temp = 1;
         for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
         {
             if(Objects.equals(Strategy.getDstIp(), wsSwitchStrategy.getDstIp()) && Objects.equals(Strategy.getDstPort(), wsSwitchStrategy.getDstPort())
             && Objects.equals(Strategy.getProtocol(), wsSwitchStrategy.getProtocol()) && Objects.equals(Strategy.getSrcIp(), wsSwitchStrategy.getSrcIp()) && Objects.equals(Strategy.getSrcPort(), wsSwitchStrategy.getSrcPort()))
             {
-                if(Objects.equals(Strategy.getStrategy(), wsSwitchStrategy.getStrategy()))
-                {
-                    temp = 3;
-                }else {
-                    temp = 2;
-                    Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
-                }
+
+                temp = 2;
+                Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
 
             }
         }
@@ -185,8 +184,6 @@ public class MergedNetworkPacketController extends BaseController
                 break;
             case 2:
                 wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
-                break;
-            case 3:
                 break;
             default:
                 break;

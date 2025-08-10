@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ws.system.mapper.MergedNetworkPacketMapper">
-    
+
     <resultMap type="MergedNetworkPacket" id="MergedNetworkPacketResult">
         <result property="id"    column="id"    />
         <result property="srcIp"    column="src_ip"    />
@@ -23,15 +23,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="processingStatus"    column="processing_status"    />
         <result property="processingMethod"    column="processing_method"    />
         <result property="processingTime"    column="processing_time"    />
+        <result property="processingRemark"    column="processing_remark"    />
     </resultMap>
 
     <sql id="selectMergedNetworkPacketVo">
-        select id, src_ip, dst_ip, src_port, dst_port, src_mac, dst_mac, protocol, equipment_number, merged_quantity, merged_ids, merged_start_time, merged_end_time, data_type, processing_personnel_name, processing_status, processing_method, processing_time from merged_network_packet
+        select id, src_ip, dst_ip, src_port, dst_port, src_mac, dst_mac, protocol, equipment_number, merged_quantity, merged_ids, merged_start_time, merged_end_time, data_type, processing_personnel_name, processing_status, processing_method, processing_time, processing_remark from merged_network_packet
     </sql>
 
     <select id="selectMergedNetworkPacketList" parameterType="MergedNetworkPacket" resultMap="MergedNetworkPacketResult">
         <include refid="selectMergedNetworkPacketVo"/>
-        <where>  
+        <where>
             <if test="srcIp != null  and srcIp != ''"> and src_ip = #{srcIp}</if>
             <if test="dstIp != null  and dstIp != ''"> and dst_ip = #{dstIp}</if>
             <if test="srcPort != null "> and src_port = #{srcPort}</if>
@@ -41,17 +42,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="protocol != null "> and protocol = #{protocol}</if>
             <if test="equipmentNumber != null  and equipmentNumber != ''"> and equipment_number = #{equipmentNumber}</if>
             <if test="mergedQuantity != null "> and merged_quantity = #{mergedQuantity}</if>
-            <if test="mergedIds != null  and mergedIds != ''"> and merged_ids = #{mergedIds}</if>
-            <if test="mergedStartTime != null "> and merged_start_time = #{mergedStartTime}</if>
-            <if test="mergedEndTime != null "> and merged_end_time = #{mergedEndTime}</if>
+            <if test="params.beginMergedStartTime != null and params.beginMergedStartTime != '' and params.endMergedStartTime != null and params.endMergedStartTime != ''"> and merged_start_time between #{params.beginMergedStartTime} and #{params.endMergedStartTime}</if>
+            <if test="params.beginMergedEndTime != null and params.beginMergedEndTime != '' and params.endMergedEndTime != null and params.endMergedEndTime != ''"> and merged_end_time between #{params.beginMergedEndTime} and #{params.endMergedEndTime}</if>
             <if test="dataType != null "> and data_type = #{dataType}</if>
             <if test="processingPersonnelName != null  and processingPersonnelName != ''"> and processing_personnel_name like concat('%', #{processingPersonnelName}, '%')</if>
             <if test="processingStatus != null "> and processing_status = #{processingStatus}</if>
             <if test="processingMethod != null "> and processing_method = #{processingMethod}</if>
-            <if test="processingTime != null "> and processing_time = #{processingTime}</if>
+            <if test="params.beginProcessingTime != null and params.beginProcessingTime != '' and params.endProcessingTime != null and params.endProcessingTime != ''"> and processing_time between #{params.beginProcessingTime} and #{params.endProcessingTime}</if>
+            <if test="processingRemark != null  and processingRemark != ''"> and processing_remark like concat('%', #{processingRemark}, '%')</if>
         </where>
     </select>
-    
+
     <select id="selectMergedNetworkPacketById" parameterType="Long" resultMap="MergedNetworkPacketResult">
         <include refid="selectMergedNetworkPacketVo"/>
         where id = #{id}
@@ -78,7 +79,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="processingStatus != null">processing_status,</if>
             <if test="processingMethod != null">processing_method,</if>
             <if test="processingTime != null">processing_time,</if>
-         </trim>
+            <if test="processingRemark != null">processing_remark,</if>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="srcIp != null">#{srcIp},</if>
@@ -98,7 +100,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="processingStatus != null">#{processingStatus},</if>
             <if test="processingMethod != null">#{processingMethod},</if>
             <if test="processingTime != null">#{processingTime},</if>
-         </trim>
+            <if test="processingRemark != null">#{processingRemark},</if>
+        </trim>
     </insert>
 
     <update id="updateMergedNetworkPacket" parameterType="MergedNetworkPacket">
@@ -121,6 +124,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="processingStatus != null">processing_status = #{processingStatus},</if>
             <if test="processingMethod != null">processing_method = #{processingMethod},</if>
             <if test="processingTime != null">processing_time = #{processingTime},</if>
+            <if test="processingRemark != null">processing_remark = #{processingRemark},</if>
         </trim>
         where id = #{id}
     </update>
@@ -130,7 +134,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteMergedNetworkPacketByIds" parameterType="String">
-        delete from merged_network_packet where id in 
+        delete from merged_network_packet where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
