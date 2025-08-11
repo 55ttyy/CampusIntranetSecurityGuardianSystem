@@ -1,4 +1,4 @@
-package com.ws.system.controller;
+package com.ws.web.controller.system;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
