@@ -1,4 +1,4 @@
-package com.ws.system.controller;
+package com.ws.web.controller;
 
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -10,7 +10,9 @@ import cn.hutool.core.lang.Snowflake;
 import com.ws.common.constant.HttpStatus;
 import com.ws.common.core.domain.model.LoginUser;
 import com.ws.common.utils.SecurityUtils;
+import com.ws.system.domain.MergedSwitchStrategy;
 import com.ws.system.domain.WsSwitchStrategy;
+import com.ws.system.service.IMergedSwitchStrategyService;
 import com.ws.system.service.IWsSwitchStrategyService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +49,9 @@ public class MergedNetworkPacketController extends BaseController
 
     @Autowired
     private IWsSwitchStrategyService wsSwitchStrategyService;
+
+    @Autowired
+    private IMergedSwitchStrategyService mergedSwitchStrategyService;
 
     private Snowflake snowflake = new Snowflake(0,1);
     /**
@@ -164,30 +169,57 @@ public class MergedNetworkPacketController extends BaseController
         Strategy.setDstIp(mergedNetworkPacket.getDstIp());
         Strategy.setDstPort(mergedNetworkPacket.getDstPort());
         Strategy.setProtocol(mergedNetworkPacket.getProtocol());
-        // 判断是否应该插入或更新 以5元组确定一个策略 1 原策略表没有该策略 2 原策略表有该策略 但是其他属性不同
-        int temp = 1;
-        for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
+
+
+        // 先根据 MergedId  查询对应 strategyId
+        MergedSwitchStrategy mss = new MergedSwitchStrategy();
+        mss.setMergedId(mergedNetworkPacket.getId());
+        List<MergedSwitchStrategy> mergedSwitchStrategies = mergedSwitchStrategyService.selectMergedSwitchStrategyList(mss);
+        if(mergedSwitchStrategies!=null && !mergedSwitchStrategies.isEmpty())
         {
-            if(Objects.equals(Strategy.getDstIp(), wsSwitchStrategy.getDstIp()) && Objects.equals(Strategy.getDstPort(), wsSwitchStrategy.getDstPort())
-            && Objects.equals(Strategy.getProtocol(), wsSwitchStrategy.getProtocol()) && Objects.equals(Strategy.getSrcIp(), wsSwitchStrategy.getSrcIp()) && Objects.equals(Strategy.getSrcPort(), wsSwitchStrategy.getSrcPort()))
+            // 走更新
+            for (MergedSwitchStrategy mergedSwitchStrategy : mergedSwitchStrategies)
             {
-
-                temp = 2;
-                Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
-
+                if(mergedSwitchStrategy.getStrategyId() != null && mergedSwitchStrategy.getStrategyId()>100)
+                {
+                    Strategy.setStrategyId(mergedSwitchStrategy.getStrategyId());
+                    wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
+                    return;
+                }
             }
         }
-        switch(temp)
-        {
-            case 1:
-                wsSwitchStrategyService.insertWsSwitchStrategy(Strategy);
-                break;
-            case 2:
-                wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
-                break;
-            default:
-                break;
-        }
+        // 走插入 同时向 MergedSwitchStrategy表 插入对应数据
+        wsSwitchStrategyService.insertWsSwitchStrategy(Strategy);
+        MergedSwitchStrategy mergedSwitchStrategy = new MergedSwitchStrategy();
+        mergedSwitchStrategy.setMergedId(mergedNetworkPacket.getId());
+        mergedSwitchStrategy.setStrategyId(Strategy.getStrategyId());
+        mergedSwitchStrategyService.insertMergedSwitchStrategy(mergedSwitchStrategy);
+
+
+
+//        // 判断是否应该插入或更新 以5元组确定一个策略 1 原策略表没有该策略 2 原策略表有该策略 但是其他属性不同
+//        int temp = 1;
+//        for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
+//        {
+//            if(Objects.equals(Strategy.getDstIp(), wsSwitchStrategy.getDstIp()) && Objects.equals(Strategy.getDstPort(), wsSwitchStrategy.getDstPort())
+//            && Objects.equals(Strategy.getProtocol(), wsSwitchStrategy.getProtocol()) && Objects.equals(Strategy.getSrcIp(), wsSwitchStrategy.getSrcIp()) && Objects.equals(Strategy.getSrcPort(), wsSwitchStrategy.getSrcPort()))
+//            {
+//
+//                temp = 2;
+//                Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
+//
+//            }
+//        }
+//        switch(temp)
+//        {
+//            case 1:
+//                break;
+//            case 2:
+//                wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
+//                break;
+//            default:
+//                break;
+//        }
 
     }
 }

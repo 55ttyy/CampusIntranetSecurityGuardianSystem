@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.MergedSwitchStrategyMapper">
+
+    <resultMap type="MergedSwitchStrategy" id="MergedSwitchStrategyResult">
+        <result property="id"    column="id"    />
+        <result property="mergedId"    column="merged_id"    />
+        <result property="strategyId"    column="strategy_id"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+    </resultMap>
+
+    <sql id="selectMergedSwitchStrategyVo">
+        select id, merged_id, strategy_id, created_at, updated_at from merged_switch_strategy
+    </sql>
+
+    <select id="selectMergedSwitchStrategyList" parameterType="MergedSwitchStrategy" resultMap="MergedSwitchStrategyResult">
+        <include refid="selectMergedSwitchStrategyVo"/>
+        <where>
+            <if test="mergedId != null "> and merged_id = #{mergedId}</if>
+            <if test="strategyId != null "> and strategy_id = #{strategyId}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+        </where>
+    </select>
+
+
+    <select id="selectMergedSwitchStrategyById" parameterType="Long" resultMap="MergedSwitchStrategyResult">
+        <include refid="selectMergedSwitchStrategyVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMergedSwitchStrategy" parameterType="MergedSwitchStrategy" useGeneratedKeys="true" keyProperty="id">
+        insert into merged_switch_strategy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mergedId != null">merged_id,</if>
+            <if test="strategyId != null">strategy_id,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mergedId != null">#{mergedId},</if>
+            <if test="strategyId != null">#{strategyId},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMergedSwitchStrategy" parameterType="MergedSwitchStrategy">
+        update merged_switch_strategy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mergedId != null">merged_id = #{mergedId},</if>
+            <if test="strategyId != null">strategy_id = #{strategyId},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMergedSwitchStrategyById" parameterType="Long">
+        delete from merged_switch_strategy where id = #{id}
+    </delete>
+
+    <delete id="deleteMergedSwitchStrategyByIds" parameterType="String">
+        delete from merged_switch_strategy where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
