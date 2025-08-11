@@ -32,7 +32,7 @@ public class WsSwitchServiceImpl implements IWsSwitchService
     @Override
     public WsSwitch selectWsSwitchBySwitchId(String switchId)
     {
-        return wsSwitchMapper.selectWsSwitchBySwitchId(switchId);
+        return wsSwitchMapper.selectWsSwitchBySwitchNumber(switchId);
     }
 
     /**

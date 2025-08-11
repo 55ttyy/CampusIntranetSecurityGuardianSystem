@@ -19,6 +19,7 @@ public interface WsSwitchMapper
      */
     public WsSwitch selectWsSwitchBySwitchId(String switchId);
 
+    public WsSwitch selectWsSwitchBySwitchNumber(String switchNumber);
     /**
      * 查询交换机设备信息列表
      * 

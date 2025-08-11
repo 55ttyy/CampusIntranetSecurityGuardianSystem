@@ -5,8 +5,10 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.ws.system.domain.MergedNetworkPacket;
 import com.ws.system.domain.MergedSwitchStrategy;
+import com.ws.system.domain.WsSwitch;
 import com.ws.system.service.IMergedNetworkPacketService;
 import com.ws.system.service.IMergedSwitchStrategyService;
+import com.ws.system.service.IWsSwitchService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,10 +42,13 @@ public class WsSwitchStrategyController extends BaseController
     private IWsSwitchStrategyService wsSwitchStrategyService;
 
     @Autowired
-    private IMergedSwitchStrategyService  mergedSwitchStrategyService;
+    private IMergedSwitchStrategyService mergedSwitchStrategyService;
 
     @Autowired
     private IMergedNetworkPacketService mergedNetworkPacketService;
+
+    @Autowired
+    private IWsSwitchService wsSwitchService;
 
     /**
      * 查询网络交换策略配置列表

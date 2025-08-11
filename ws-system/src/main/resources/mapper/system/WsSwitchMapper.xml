@@ -42,6 +42,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectWsSwitchVo"/>
         where switch_id = #{switchId}
     </select>
+    <select id="selectWsSwitchBySwitchNumber" parameterType="String" resultMap="WsSwitchResult">
+        <include refid="selectWsSwitchVo"/>
+        where switch_number = #{switchNumber}
+    </select>
 
     <insert id="insertWsSwitch" parameterType="WsSwitch">
         insert into ws_switch
