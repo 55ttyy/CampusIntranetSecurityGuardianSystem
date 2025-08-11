@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.WsFlinkTaskMapper">
+    
+    <resultMap type="WsFlinkTask" id="WsFlinkTaskResult">
+        <result property="id"    column="id"    />
+        <result property="srcIp"    column="src_ip"    />
+        <result property="srcPort"    column="src_port"    />
+        <result property="dstIp"    column="dst_ip"    />
+        <result property="dstPort"    column="dst_port"    />
+        <result property="protocol"    column="protocol"    />
+        <result property="srcMac"    column="src_mac"    />
+        <result property="dstMac"    column="dst_mac"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="durationTime"    column="duration_time"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="taskParam"    column="task_param"    />
+    </resultMap>
+
+    <sql id="selectWsFlinkTaskVo">
+        select id, src_ip, src_port, dst_ip, dst_port, protocol, src_mac, dst_mac, create_time, duration_time, task_status, task_param from ws_flink_task
+    </sql>
+
+    <select id="selectWsFlinkTaskList" parameterType="WsFlinkTask" resultMap="WsFlinkTaskResult">
+        <include refid="selectWsFlinkTaskVo"/>
+        <where>  
+            <if test="srcIp != null  and srcIp != ''"> and src_ip = #{srcIp}</if>
+            <if test="srcPort != null "> and src_port = #{srcPort}</if>
+            <if test="dstIp != null  and dstIp != ''"> and dst_ip = #{dstIp}</if>
+            <if test="dstPort != null "> and dst_port = #{dstPort}</if>
+            <if test="protocol != null "> and protocol = #{protocol}</if>
+            <if test="srcMac != null  and srcMac != ''"> and src_mac = #{srcMac}</if>
+            <if test="dstMac != null  and dstMac != ''"> and dst_mac = #{dstMac}</if>
+            <if test="durationTime != null  and durationTime != ''"> and duration_time = #{durationTime}</if>
+            <if test="taskStatus != null "> and task_status = #{taskStatus}</if>
+            <if test="taskParam != null  and taskParam != ''"> and task_param = #{taskParam}</if>
+        </where>
+    </select>
+    
+    <select id="selectWsFlinkTaskById" parameterType="Long" resultMap="WsFlinkTaskResult">
+        <include refid="selectWsFlinkTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWsFlinkTask" parameterType="WsFlinkTask">
+        insert into ws_flink_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="srcIp != null">src_ip,</if>
+            <if test="srcPort != null">src_port,</if>
+            <if test="dstIp != null">dst_ip,</if>
+            <if test="dstPort != null">dst_port,</if>
+            <if test="protocol != null">protocol,</if>
+            <if test="srcMac != null">src_mac,</if>
+            <if test="dstMac != null">dst_mac,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="durationTime != null">duration_time,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="taskParam != null">task_param,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="srcIp != null">#{srcIp},</if>
+            <if test="srcPort != null">#{srcPort},</if>
+            <if test="dstIp != null">#{dstIp},</if>
+            <if test="dstPort != null">#{dstPort},</if>
+            <if test="protocol != null">#{protocol},</if>
+            <if test="srcMac != null">#{srcMac},</if>
+            <if test="dstMac != null">#{dstMac},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="durationTime != null">#{durationTime},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="taskParam != null">#{taskParam},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWsFlinkTask" parameterType="WsFlinkTask">
+        update ws_flink_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="srcIp != null">src_ip = #{srcIp},</if>
+            <if test="srcPort != null">src_port = #{srcPort},</if>
+            <if test="dstIp != null">dst_ip = #{dstIp},</if>
+            <if test="dstPort != null">dst_port = #{dstPort},</if>
+            <if test="protocol != null">protocol = #{protocol},</if>
+            <if test="srcMac != null">src_mac = #{srcMac},</if>
+            <if test="dstMac != null">dst_mac = #{dstMac},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="durationTime != null">duration_time = #{durationTime},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="taskParam != null">task_param = #{taskParam},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWsFlinkTaskById" parameterType="Long">
+        delete from ws_flink_task where id = #{id}
+    </delete>
+
+    <delete id="deleteWsFlinkTaskByIds" parameterType="String">
+        delete from ws_flink_task where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
