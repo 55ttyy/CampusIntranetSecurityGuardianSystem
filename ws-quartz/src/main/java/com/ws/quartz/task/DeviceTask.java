@@ -29,7 +29,7 @@ public class DeviceTask {
         DeviceInfo result = new DeviceInfo();
         try{
             ResponseEntity<DeviceInfo> responseEntity = restTemplate.getForEntity(
-                    "http://localhost:9999/switch/list", DeviceInfo.class /*以DeviceCenter类的形式*/);
+                    "http://8.152.5.132:9999/switch/list", DeviceInfo.class /*以DeviceCenter类的形式*/);
             result = responseEntity.getBody();
         }catch (Exception e)
         {
