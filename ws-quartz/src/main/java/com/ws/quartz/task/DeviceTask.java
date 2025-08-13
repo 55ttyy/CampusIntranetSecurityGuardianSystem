@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
+import javax.xml.crypto.Data;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -54,6 +55,8 @@ public class DeviceTask {
             {
                 onlineSwitch.setSwitchId(String.valueOf(snowflake.nextId()));
                 onlineSwitch.setOnlineStatus(0L);
+                // 当前交换机 为上线时间
+                onlineSwitch.setOnlineTime(System.currentTimeMillis());
                 switchService.insertWsSwitch(onlineSwitch);
             }
             return;
@@ -64,6 +67,7 @@ public class DeviceTask {
             for (WsSwitch wsSwitch : wsSwitches)
             {
                 wsSwitch.setOnlineStatus(2L);
+                wsSwitch.setOfflineTime(System.currentTimeMillis());
                 switchService.updateWsSwitch(wsSwitch);
             }
             return;
@@ -87,17 +91,20 @@ public class DeviceTask {
         for (WsSwitch wsSwitch : insertSwitchList)
         {
             wsSwitch.setSwitchId(String.valueOf(snowflake.nextId()));
-
+            wsSwitch.setOnlineStatus(0L);
+            wsSwitch.setOnlineTime(System.currentTimeMillis());
             switchService.insertWsSwitch(wsSwitch);
         }
         for (WsSwitch wsSwitch : upDateToOnlineList)
         {
             wsSwitch.setOnlineStatus(0L);
+            wsSwitch.setOnlineTime(System.currentTimeMillis());
             switchService.updateWsSwitchByNumber(wsSwitch);
         }
         for (WsSwitch wsSwitch : upDateToOfflineList)
         {
             wsSwitch.setOnlineStatus(2L);
+            wsSwitch.setOfflineTime(System.currentTimeMillis());
             switchService.updateWsSwitchByNumber(wsSwitch);
         }
     }

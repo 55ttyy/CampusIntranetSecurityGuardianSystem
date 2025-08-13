@@ -44,7 +44,8 @@
             <if test="mergedQuantity != null "> and merged_quantity = #{mergedQuantity}</if>
             <if test="params.beginMergedStartTime != null and params.beginMergedStartTime != '' and params.endMergedStartTime != null and params.endMergedStartTime != ''"> and merged_start_time between #{params.beginMergedStartTime} and #{params.endMergedStartTime}</if>
             <if test="params.beginMergedEndTime != null and params.beginMergedEndTime != '' and params.endMergedEndTime != null and params.endMergedEndTime != ''"> and merged_end_time between #{params.beginMergedEndTime} and #{params.endMergedEndTime}</if>
-            <if test="dataType != null "> and data_type = #{dataType}</if>
+--             <if test="dataType != null "> and data_type = #{dataType}</if>
+            <if test="dataType != null "> and data_type = 0 </if>
             <if test="processingPersonnelName != null  and processingPersonnelName != ''"> and processing_personnel_name like concat('%', #{processingPersonnelName}, '%')</if>
             <if test="processingStatus != null "> and processing_status = #{processingStatus}</if>
             <if test="processingMethod != null "> and processing_method = #{processingMethod}</if>
