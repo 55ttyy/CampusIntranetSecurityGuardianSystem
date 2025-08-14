@@ -60,6 +60,13 @@ public class WsSwitchStrategyServiceImpl implements IWsSwitchStrategyService
     @Override
     public int insertWsSwitchStrategy(WsSwitchStrategy wsSwitchStrategy)
     {
+        // 必须指定 交换机
+        if(wsSwitchStrategy.getSwitchNumber() == null){
+            throw new IllegalArgumentException("必须有交换机设备序列号");
+        }
+        // 获取策略在对应交换机排名
+        List<WsSwitchStrategy> wsSwitchStrategies = wsSwitchStrategyMapper.selectWsSwitchStrategyBySwitchNumberList(wsSwitchStrategy.getSwitchNumber());
+        wsSwitchStrategy.setStrategyRanking((long)wsSwitchStrategies.size());
         wsSwitchStrategy.setCreateTime(DateUtils.getNowDate());
         return wsSwitchStrategyMapper.insertWsSwitchStrategy(wsSwitchStrategy);
     }
@@ -86,7 +93,15 @@ public class WsSwitchStrategyServiceImpl implements IWsSwitchStrategyService
     @Override
     public int deleteWsSwitchStrategyByStrategyIds(Long[] strategyIds)
     {
-        return wsSwitchStrategyMapper.deleteWsSwitchStrategyByStrategyIds(strategyIds);
+        // 一个接一个
+        for(Long strategyId:strategyIds){
+            if(strategyId == null){
+                return 0;
+            }
+            deleteWsSwitchStrategyByStrategyId(strategyId);
+        }
+        return 1;
+//        return wsSwitchStrategyMapper.deleteWsSwitchStrategyByStrategyIds(strategyIds);
     }
 
     /**
@@ -98,6 +113,22 @@ public class WsSwitchStrategyServiceImpl implements IWsSwitchStrategyService
     @Override
     public int deleteWsSwitchStrategyByStrategyId(Long strategyId)
     {
+        WsSwitchStrategy wsSwitchStrategy = wsSwitchStrategyMapper.selectWsSwitchStrategyByStrategyId(strategyId);
+        if(wsSwitchStrategy == null){
+            throw new IllegalArgumentException("删除，失败 策略不存在");
+        }
+        List<WsSwitchStrategy> wsSwitchStrategies = wsSwitchStrategyMapper.selectWsSwitchStrategyBySwitchNumberList(wsSwitchStrategy.getSwitchNumber());
+
+        if(wsSwitchStrategies.size() >1){
+            for(WsSwitchStrategy strategy:wsSwitchStrategies){
+                if(strategy.getStrategyRanking() > wsSwitchStrategy.getStrategyRanking()){
+                    strategy.setStrategyRanking(strategy.getStrategyRanking() - 1);
+                    wsSwitchStrategyMapper.updateWsSwitchStrategy(strategy);
+                }
+            }
+        }
+
+
         return wsSwitchStrategyMapper.deleteWsSwitchStrategyByStrategyId(strategyId);
     }
 }

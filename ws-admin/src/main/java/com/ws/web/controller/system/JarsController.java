@@ -52,7 +52,6 @@ public class JarsController extends BaseController
         startPage();
         ResponseEntity<HttpResult> forEntity = restTemplate.getForEntity(JARS_URL, HttpResult.class);
         HttpResult body = forEntity.getBody();
-        System.out.println("body = " + body);
         List<Job> files = body.getFiles();
 
         if(files != null){

@@ -191,4 +191,16 @@ public class WsSwitchStrategy extends BaseEntity
             .append("updateTime", getUpdateTime())
             .toString();
     }
+    // 判断五元组 是否匹配
+    public boolean isQuintupleMatching(WsSwitchStrategy wsSwitchStrategy)
+    {
+        if(wsSwitchStrategy ==  null) return false;
+        try{
+            if(this.srcIp.equals(wsSwitchStrategy.getSrcIp()) && this.dstIp.equals(wsSwitchStrategy.getDstIp()) &&
+            this.dstPort.equals(this.getSrcPort()) && this.dstPort.equals(this.getDstPort()) && this.protocol.equals(wsSwitchStrategy.getProtocol())) return true;
+        }catch(Exception e){
+            return false;
+        }
+        return false;
+    }
 }

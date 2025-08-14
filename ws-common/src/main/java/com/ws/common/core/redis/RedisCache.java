@@ -173,6 +173,20 @@ public class RedisCache
     }
 
     /**
+     *
+     */
+    public <T> BoundSetOperations<String,T> setCacheSet(final String key, final Set<T> dataSet, final Integer timeout, final TimeUnit timeUnit)
+    {
+        BoundSetOperations<String, T> setOperation = redisTemplate.boundSetOps(key);
+        Iterator<T> it = dataSet.iterator();
+        while (it.hasNext())
+        {
+            setOperation.add(it.next());
+        }
+        setOperation.expire(timeout, timeUnit);
+        return setOperation;
+    }
+    /**
      * 获得缓存的set
      *
      * @param key

@@ -151,7 +151,7 @@ public class MergedNetworkPacketController extends BaseController
         mergedNetworkPacketService.updateMergedNetworkPacket(mergedNetworkPacket);
 
 
-        // 获取对应 SwitchNumber 交换机 上所有 交换机策略 进行全量更新
+        // 获取对应 SwitchNumber 交换机 上所有 交换机策略 查看五元组是否匹配
 
         List<WsSwitchStrategy> wsSwitchStrategies = wsSwitchStrategyService.selectWsSwitchStrategyBySwitchNumberList(mergedNetworkPacket.getEquipmentNumber());
         // 判断是否应该插入或更新
@@ -171,55 +171,27 @@ public class MergedNetworkPacketController extends BaseController
         Strategy.setProtocol(mergedNetworkPacket.getProtocol());
 
 
-        // 先根据 MergedId  查询对应 strategyId
-        MergedSwitchStrategy mss = new MergedSwitchStrategy();
-        mss.setMergedId(mergedNetworkPacket.getId());
-        List<MergedSwitchStrategy> mergedSwitchStrategies = mergedSwitchStrategyService.selectMergedSwitchStrategyList(mss);
-        if(mergedSwitchStrategies!=null && !mergedSwitchStrategies.isEmpty())
+        // 判断是否应该插入或更新 以5元组确定一个策略 1 原策略表没有该策略 2 原策略表有该策略 但是其他属性不同
+        int temp = 1;
+        for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
         {
-            // 走更新
-            for (MergedSwitchStrategy mergedSwitchStrategy : mergedSwitchStrategies)
+            if(Strategy.isQuintupleMatching(wsSwitchStrategy))
             {
-                if(mergedSwitchStrategy.getStrategyId() != null && mergedSwitchStrategy.getStrategyId()>100)
-                {
-                    Strategy.setStrategyId(mergedSwitchStrategy.getStrategyId());
-                    wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
-                    return;
-                }
+                Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
+                temp = 2;
             }
         }
-        // 走插入 同时向 MergedSwitchStrategy表 插入对应数据
-        wsSwitchStrategyService.insertWsSwitchStrategy(Strategy);
-        MergedSwitchStrategy mergedSwitchStrategy = new MergedSwitchStrategy();
-        mergedSwitchStrategy.setMergedId(mergedNetworkPacket.getId());
-        mergedSwitchStrategy.setStrategyId(Strategy.getStrategyId());
-        mergedSwitchStrategyService.insertMergedSwitchStrategy(mergedSwitchStrategy);
-
-
-
-//        // 判断是否应该插入或更新 以5元组确定一个策略 1 原策略表没有该策略 2 原策略表有该策略 但是其他属性不同
-//        int temp = 1;
-//        for(WsSwitchStrategy wsSwitchStrategy:wsSwitchStrategies)
-//        {
-//            if(Objects.equals(Strategy.getDstIp(), wsSwitchStrategy.getDstIp()) && Objects.equals(Strategy.getDstPort(), wsSwitchStrategy.getDstPort())
-//            && Objects.equals(Strategy.getProtocol(), wsSwitchStrategy.getProtocol()) && Objects.equals(Strategy.getSrcIp(), wsSwitchStrategy.getSrcIp()) && Objects.equals(Strategy.getSrcPort(), wsSwitchStrategy.getSrcPort()))
-//            {
-//
-//                temp = 2;
-//                Strategy.setStrategyId(wsSwitchStrategy.getStrategyId());
-//
-//            }
-//        }
-//        switch(temp)
-//        {
-//            case 1:
-//                break;
-//            case 2:
-//                wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
-//                break;
-//            default:
-//                break;
-//        }
+        switch(temp)
+        {
+            case 1:
+                wsSwitchStrategyService.insertWsSwitchStrategy(Strategy);
+                break;
+            case 2:
+                wsSwitchStrategyService.updateWsSwitchStrategy(Strategy);
+                break;
+            default:
+                break;
+        }
 
     }
 }

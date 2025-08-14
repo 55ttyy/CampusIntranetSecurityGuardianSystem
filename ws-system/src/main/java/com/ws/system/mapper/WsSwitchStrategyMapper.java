@@ -60,5 +60,5 @@ public interface WsSwitchStrategyMapper
      */
     public int deleteWsSwitchStrategyByStrategyIds(Long[] strategyIds);
 
-    List<WsSwitchStrategy> selectWsSwitchStrategyBySwitchNumberList(@Param("switchNumber") String switchNumber);
+    List<WsSwitchStrategy> selectWsSwitchStrategyBySwitchNumberList(String switchNumber);
 }

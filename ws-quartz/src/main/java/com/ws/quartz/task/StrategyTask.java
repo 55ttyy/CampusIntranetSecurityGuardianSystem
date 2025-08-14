@@ -13,6 +13,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 
@@ -40,7 +41,7 @@ public class StrategyTask
         groupedStrategy.forEach((key,value)->{
             Set<WsSwitchStrategy> collect = new HashSet<>(value);
 
-            redisCache.setCacheSet(SwitchStrategyRedisSaveHead+key,collect);
+            redisCache.setCacheSet(SwitchStrategyRedisSaveHead+key,collect,30, TimeUnit.SECONDS);
         });
     }
 }
