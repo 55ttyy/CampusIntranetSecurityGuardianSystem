@@ -6,7 +6,7 @@
 	
     <groupId>com.ws</groupId>
     <artifactId>ws</artifactId>
-    <version>1.0.1</version>
+    <version>1.1.3</version>
 
     <name>ws</name>
     <url>http://www.ruoyi.vip</url>
@@ -186,35 +186,35 @@
             <dependency>
                 <groupId>com.ws</groupId>
                 <artifactId>ws-quartz</artifactId>
-                <version>1.0.1</version>
+                <version>1.1.3</version>
             </dependency>
 
             <!-- 代码生成-->
             <dependency>
                 <groupId>com.ws</groupId>
                 <artifactId>ws-generator</artifactId>
-                <version>1.0.1</version>
+                <version>1.1.3</version>
             </dependency>
 
             <!-- 核心模块-->
             <dependency>
                 <groupId>com.ws</groupId>
                 <artifactId>ws-framework</artifactId>
-                <version>1.0.1</version>
+                <version>1.1.3</version>
             </dependency>
 
             <!-- 系统模块-->
             <dependency>
                 <groupId>com.ws</groupId>
                 <artifactId>ws-system</artifactId>
-                <version>1.0.1</version>
+                <version>1.1.3</version>
             </dependency>
 
             <!-- 通用工具-->
             <dependency>
                 <groupId>com.ws</groupId>
                 <artifactId>ws-common</artifactId>
-                <version>1.0.1</version>
+                <version>1.1.3</version>
             </dependency>
 
         </dependencies>
