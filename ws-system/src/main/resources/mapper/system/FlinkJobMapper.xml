@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ws.system.mapper.FlinkJobMapper">
+    
+    <resultMap type="FlinkJob" id="FlinkJobResult">
+        <result property="id"    column="id"    />
+        <result property="jid"    column="jid"    />
+        <result property="name"    column="name"    />
+        <result property="state"    column="state"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="duration"    column="duration"    />
+        <result property="lastModification"    column="last_modification"    />
+        <result property="total"    column="total"    />
+        <result property="running"    column="running"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectFlinkJobVo">
+        select id, jid, name, state, start_time, end_time, duration, last_modification, total, running, create_time, update_time from flink_job
+    </sql>
+
+    <select id="selectFlinkJobList" parameterType="FlinkJob" resultMap="FlinkJobResult">
+        <include refid="selectFlinkJobVo"/>
+        <where>  
+            <if test="jid != null  and jid != ''"> and jid = #{jid}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="duration != null "> and duration = #{duration}</if>
+            <if test="lastModification != null "> and last_modification = #{lastModification}</if>
+            <if test="total != null "> and total = #{total}</if>
+            <if test="running != null "> and running = #{running}</if>
+        </where>
+    </select>
+    
+    <select id="selectFlinkJobById" parameterType="Long" resultMap="FlinkJobResult">
+        <include refid="selectFlinkJobVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertFlinkJob" parameterType="FlinkJob" useGeneratedKeys="true" keyProperty="id">
+        insert into flink_job
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="jid != null">jid,</if>
+            <if test="name != null">name,</if>
+            <if test="state != null">state,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="duration != null">duration,</if>
+            <if test="lastModification != null">last_modification,</if>
+            <if test="total != null">total,</if>
+            <if test="running != null">running,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="jid != null">#{jid},</if>
+            <if test="name != null">#{name},</if>
+            <if test="state != null">#{state},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="duration != null">#{duration},</if>
+            <if test="lastModification != null">#{lastModification},</if>
+            <if test="total != null">#{total},</if>
+            <if test="running != null">#{running},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlinkJob" parameterType="FlinkJob">
+        update flink_job
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="jid != null">jid = #{jid},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="lastModification != null">last_modification = #{lastModification},</if>
+            <if test="total != null">total = #{total},</if>
+            <if test="running != null">running = #{running},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlinkJobById" parameterType="Long">
+        delete from flink_job where id = #{id}
+    </delete>
+
+    <delete id="deleteFlinkJobByIds" parameterType="String">
+        delete from flink_job where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,7 +1,12 @@
 package com.ws.web.controller.system;
 
+import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ws.system.domain.Tasks;
+import lombok.Data;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +25,7 @@ import com.ws.system.domain.WsFlinkTask;
 import com.ws.system.service.IWsFlinkTaskService;
 import com.ws.common.utils.poi.ExcelUtil;
 import com.ws.common.core.page.TableDataInfo;
+import org.springframework.web.client.RestTemplate;
 
 /**
  * 规则模块Controller
@@ -34,6 +40,10 @@ public class WsFlinkTaskController extends BaseController
     @Autowired
     private IWsFlinkTaskService wsFlinkTaskService;
 
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    private final String OVERVIEW_URL = "http://47.93.79.91:8081/jobs/overview";
+
     /**
      * 查询规则模块列表
      */
@@ -41,6 +51,29 @@ public class WsFlinkTaskController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(WsFlinkTask wsFlinkTask)
     {
+//
+//        ArrayList<Tasks> tasksList = new ArrayList<>();
+//        startPage();
+//        ResponseEntity<yyHttpResult> forEntity = restTemplate.getForEntity(OVERVIEW_URL, yyHttpResult.class);
+//        yyHttpResult body = forEntity.getBody();
+//        System.out.println("body" + body);
+//        List<JOBS> jobs = body.getJobs();
+//        if (jobs != null) {
+//            for (JOBS job : jobs) {
+//                Tasks t1 = new Tasks();
+//                t1.setJid(job.getJid());
+//                t1.setName(job.getName());
+//                t1.setDuration(job.getDuration());
+//                t1.setStartTime(job.getStartTime());
+//                t1.setEndTime(job.getEndTime());
+//                t1.setLastModification(job.getLastModification());
+//                t1.setState(job.getState());
+//                t1.setTotal(job.getTasks().getTotal());
+//                t1.setRunning(job.getTasks().getRunning());
+//                tasksList.add(t1);
+//            }
+//        }
+//        return getDataTable(tasksList);
         startPage();
         List<WsFlinkTask> list = wsFlinkTaskService.selectWsFlinkTaskList(wsFlinkTask);
         return getDataTable(list);
@@ -102,3 +135,12 @@ public class WsFlinkTaskController extends BaseController
         return toAjax(wsFlinkTaskService.deleteWsFlinkTaskByIds(ids));
     }
 }
+
+
+
+
+
+
+
+
+

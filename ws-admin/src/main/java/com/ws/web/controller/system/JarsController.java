@@ -41,8 +41,7 @@ public class JarsController extends BaseController
     private final RestTemplate restTemplate = new RestTemplate();
 
     private final String JARS_URL = "http://47.93.79.91:8081/jars/";
-
-    /**
+      /**
      * 查询JAR可执行任务列表
      */
     @PreAuthorize("@ss.hasPermi('system:jars:list')")
