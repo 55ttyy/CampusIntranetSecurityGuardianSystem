@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
 import com.ws.system.mapper.FlinkJobMapper;
 import lombok.Data;
 import org.springframework.http.ResponseEntity;
@@ -67,7 +68,8 @@ public class FlinkJobController extends BaseController
                 job1.setStartTime(job.getStartTime());
                 job1.setEndTime(job.getEndTime());
                 job1.setLastModification(job.getLastModification());
-                if (job.getTasks() != null&&!job.getTasks().equals("")) {
+                job1.setState(job.getState());
+                if (job.getTasks() != null && !job.getTasks().equals("")) {
                      job1.setTotal(job.getTasks().getTotal());
                      job1.setRunning(job.getTasks().getRunning());
                 }
@@ -75,7 +77,7 @@ public class FlinkJobController extends BaseController
             }
         }
 
-            return getDataTable(list);
+        return getDataTable(list);
     }
 
     /**
@@ -133,6 +135,22 @@ public class FlinkJobController extends BaseController
     {
         return toAjax(flinkJobService.deleteFlinkJobByIds(ids));
     }
+
+
+    /**
+     * 根据 jobID停止 任务
+     */
+    @PreAuthorize("@ss.hasPermi('system:job:remove')")
+    @Log(title = "Flink作业停止", businessType = BusinessType.OTHER)
+    @PostMapping("/stop")
+    public AjaxResult stop(@RequestBody String jobId)
+    {
+        String URL = "http://47.93.79.91:8081/jobs";
+        URL = URL + "/" + jobId + "/yarn-cancel";
+        System.out.println("URL = " + URL);
+        restTemplate.getForObject(URL, String.class);
+        return AjaxResult.success();
+    }
 }
 
 
@@ -147,9 +165,12 @@ class JOBS {
     private String jid;
     private String name;
     private String state;
+    @JsonSetter("start-time")
     private Long startTime;
+    @JsonSetter("end-time")
     private Long endTime;
     private Long duration;
+    @JsonSetter("last-modification")
     private Long lastModification;
     private TASKS tasks;
 }
