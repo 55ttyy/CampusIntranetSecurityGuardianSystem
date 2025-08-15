@@ -187,10 +187,18 @@ public class JarsController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('system:jars:remove')")
     @Log(title = "JAR可执行任务", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public void remove(@PathVariable String[] ids)
+	@PostMapping("/delete")
+    public AjaxResult remove(@RequestBody Jars jars)
     {
-//        return toAjax(jarsService.deleteJarsByIds(ids));
+        // 拼 删除 url
+
+        if(jars.getId() == null ||  "".equals(jars.getId()) )
+        {
+            return AjaxResult.error("参数错误");
+        }
+        String final_url = JARS_URL + "/" + jars.getId() ;
+        restTemplate.delete(final_url);
+        return AjaxResult.success("删除成功");
     }
 }
 @Data
