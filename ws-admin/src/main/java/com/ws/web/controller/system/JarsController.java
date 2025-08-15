@@ -4,11 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.ws.common.core.domain.entity.SysUser;
 import lombok.Data;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -26,6 +33,7 @@ import com.ws.system.domain.Jars;
 import com.ws.common.utils.poi.ExcelUtil;
 import com.ws.common.core.page.TableDataInfo;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * JAR可执行任务Controller
@@ -72,6 +80,44 @@ public class JarsController extends BaseController
         }
 
         return getDataTable(resJar);
+    }
+
+    /**
+     * 上传jar包
+     */
+    @PreAuthorize("@ss.hasPermi('system:jars:list')")
+    @PostMapping("/importData")
+    public AjaxResult importData(MultipartFile file, boolean updateSupport) throws Exception
+    {
+        // 1. 校验文件
+        if (file.isEmpty()) {
+            return AjaxResult.error("文件上传失败");
+        }
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        // 3. 封装文件资源
+        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("file", new ByteArrayResource(file.getBytes()) {
+            @Override
+            public String getFilename() {
+                return file.getOriginalFilename();  // 必须重写文件名[6](@ref)
+            }
+        });
+
+        // 4. 发送请求到目标URL
+        HttpEntity<MultiValueMap<String, Object>> requestEntity =
+                new HttpEntity<>(body, headers);
+
+        ResponseEntity<String> response = restTemplate.postForEntity(
+                "http://47.93.79.91:8081/jars/upload",
+                requestEntity,
+                String.class
+        );
+
+
+        return AjaxResult.success("文件上传成功");
     }
 
     /**
@@ -186,3 +232,5 @@ class NewJars
 class Res{
     private String jobid;
 }
+
+

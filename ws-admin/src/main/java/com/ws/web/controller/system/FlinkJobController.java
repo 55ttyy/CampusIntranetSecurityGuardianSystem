@@ -146,7 +146,7 @@ public class FlinkJobController extends BaseController
     public AjaxResult stop(@RequestBody String jobId)
     {
         String URL = "http://47.93.79.91:8081/jobs";
-        URL = URL + "/" + jobId + "/yarn-cancel";
+        URL = URL + "/" + jobId.substring(1,jobId.length() -1) + "/yarn-cancel";
         System.out.println("URL = " + URL);
         restTemplate.getForObject(URL, String.class);
         return AjaxResult.success();
