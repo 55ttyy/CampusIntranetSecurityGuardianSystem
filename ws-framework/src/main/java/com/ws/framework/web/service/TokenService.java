@@ -106,6 +106,19 @@ public class TokenService
     }
 
     /**
+     * 在用户密码修改界面，用户修改密码后强退用户
+     */
+    public void delLoginUserHard(LoginUser loginUser)
+    {
+        if(loginUser == null)
+        {
+            return;
+        }
+        redisCache.deleteObject(loginUser.getToken());
+        redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + loginUser.getToken());
+    }
+
+    /**
      * 创建令牌
      * 
      * @param loginUser 用户信息

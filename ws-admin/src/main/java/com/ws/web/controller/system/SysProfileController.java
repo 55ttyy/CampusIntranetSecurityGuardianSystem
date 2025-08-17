@@ -112,6 +112,9 @@ public class SysProfileController extends BaseController
             loginUser.getUser().setPwdUpdateDate(DateUtils.getNowDate());
             loginUser.getUser().setPassword(newPassword);
             tokenService.setLoginUser(loginUser);
+
+            tokenService.delLoginUserHard(loginUser);
+            System.out.println("password = " + loginUser);
             return success();
         }
         return error("修改密码异常，请联系管理员");
