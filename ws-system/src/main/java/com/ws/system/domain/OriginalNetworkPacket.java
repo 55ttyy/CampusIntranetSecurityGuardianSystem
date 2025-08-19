@@ -56,8 +56,8 @@ public class OriginalNetworkPacket extends BaseEntity
     private String equipmentNumber;
 
     /** 数据收集时间 */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "数据收集时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "数据收集时间", width = 30, dateFormat = "yyyy-MM-dd  HH:mm:ss")
     private Date collectTime;
 
     /** 数据类型：0-告警数据, 1-流量数据 */

@@ -80,13 +80,10 @@ public class DeviceTask {
 
         List<WsSwitch> insertSwitchList = onlineSwitchList.stream()
                 .filter( s -> (!mySqlSwitchNumber.contains(s.getSwitchNumber()))).collect(Collectors.toList());
-        System.out.println("insertSwitchList = " + insertSwitchList);
         List<WsSwitch> upDateToOnlineList = onlineSwitchList.stream()
                 .filter( s -> mySqlSwitchNumber.contains(s.getSwitchNumber())).collect(Collectors.toList());
-        System.out.println("upDateToOnlineList = " + upDateToOnlineList);
         List<WsSwitch> upDateToOfflineList = wsSwitches.stream()
                 .filter( s -> (!onlineSwitchNumber.contains(s.getSwitchNumber()))).collect(Collectors.toList());
-        System.out.println("upDateToOfflineList = " + upDateToOfflineList);
 
         for (WsSwitch wsSwitch : insertSwitchList)
         {

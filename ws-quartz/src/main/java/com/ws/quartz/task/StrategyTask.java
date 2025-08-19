@@ -33,7 +33,6 @@ public class StrategyTask
     {
         List<WsSwitchStrategy> wsSwitchStrategies = switchStrategyService.selectWsSwitchStrategyList(new WsSwitchStrategy());
 
-        System.out.println("wsSwitchStrategies = " + wsSwitchStrategies);
         Map<String,List<WsSwitchStrategy>> groupedStrategy = wsSwitchStrategies.stream()
                 .collect(
                         Collectors.groupingBy(WsSwitchStrategy::getSwitchNumber)
